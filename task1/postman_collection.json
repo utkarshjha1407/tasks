@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Tasks CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:5000/api" },
+    { "key": "id", "value": "<task_id_here>" }
+  ],
+  "item": [
+    { "name": "List Tasks", "request": { "method": "GET", "url": "{{base}}/tasks?page=1&limit=10" } },
+    { "name": "List Tasks (filtered)", "request": { "method": "GET", "url": "{{base}}/tasks?status=todo&priority=high" } },
+    { "name": "Get Task", "request": { "method": "GET", "url": "{{base}}/tasks/{{id}}" } },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST", "url": "{{base}}/tasks",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Buy groceries\",\"description\":\"Milk, eggs, bread\",\"status\":\"todo\",\"priority\":\"medium\"}" }
+      }
+    },
+    {
+      "name": "Update Task (PATCH)",
+      "request": {
+        "method": "PATCH", "url": "{{base}}/tasks/{{id}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\":\"in-progress\"}" }
+      }
+    },
+    {
+      "name": "Replace Task (PUT)",
+      "request": {
+        "method": "PUT", "url": "{{base}}/tasks/{{id}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Buy groceries\",\"status\":\"done\",\"priority\":\"low\"}" }
+      }
+    },
+    { "name": "Delete Task", "request": { "method": "DELETE", "url": "{{base}}/tasks/{{id}}" } }
+  ]
+}
